@@ -1,0 +1,532 @@
+
+/* ===== Hero (lighter school blue) ===== */
+
+.hero {
+    --hero-blue-1: #1e4fd6;
+    --hero-blue-2: #2563eb;
+    --hero-blue-3: #4f8ff7;
+    --hero-deep: #17308f;
+    --hero-gold: #fbb12a;
+    --hero-text: #eaf1ff;
+
+    position: relative;
+    overflow: hidden;
+    background:
+            radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px) 0 0 / 26px 26px,
+            radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.28), transparent 40%),
+            linear-gradient(135deg, var(--hero-blue-1) 0%, var(--hero-blue-2) 50%, var(--hero-blue-3) 100%);
+    color: #fff;
+    font-family: "Poppins", system-ui, sans-serif;
+}
+
+/* Curved white edge at the bottom */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -1px;
+    height: 70px;
+    background: #fff;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    z-index: 1;
+}
+
+.hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px 104px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    min-height: calc(100vh - 84px);
+}
+
+/* ----- Text side ----- */
+
+.hero__content {
+    max-width: 560px;
+}
+
+.hero__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.hero__tag::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--hero-gold);
+}
+
+.hero__title {
+    margin: 0 0 14px;
+    color: #fff;
+    animation: heroRise 0.8s ease-out both;
+}
+
+/* Welcome text */
+
+.hero__welcome {
+    display: block;
+    margin-bottom: 4px;
+    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #dbe7ff;
+}
+
+/* School name */
+
+.hero__school {
+    display: block;
+    padding-bottom: 0.06em;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: #fff;
+    background: linear-gradient(95deg, #ffffff 0%, #d4ebff 45%, #8fd0ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 22px rgba(190, 225, 255, 0.45));
+}
+
+/* Motto */
+
+.hero__motto {
+    margin: 0 0 18px;
+    font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff;
+}
+
+.hero__title-accent {
+    color: #fff;
+    background: linear-gradient(var(--hero-gold), var(--hero-gold)) no-repeat 0 94% / 100% 0.14em;
+    padding-bottom: 0.05em;
+}
+
+.hero__text {
+    margin: 0 0 30px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--hero-text);
+    max-width: 52ch;
+}
+
+/* ----- Hero actions ----- */
+
+.hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.hero__btn {
+    display: inline-block;
+    padding: 15px 34px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hero__btn--primary {
+    background: var(--hero-gold);
+    color: #14246b;
+    box-shadow: 0 8px 20px rgba(10, 30, 110, 0.3);
+}
+
+.hero__btn--primary:hover {
+    background: #ffc247;
+    transform: translateY(-2px);
+}
+
+/* Watch our story */
+
+.hero__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 26px 12px 14px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hero__play {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--hero-blue-2);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hero__play svg {
+    width: 11px;
+    height: 12px;
+    margin-left: 2px;
+}
+
+.hero__watch:hover {
+    background: #fff;
+    color: var(--hero-blue-1);
+}
+
+.hero__watch:hover .hero__play {
+    background: var(--hero-gold);
+    color: #14246b;
+}
+
+/* ----- Image side: scrapbook collage ----- */
+
+.hero__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero__collage {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1 / 1.1;
+}
+
+/* Frosted board */
+
+.hero__collage::before {
+    content: "";
+    position: absolute;
+    top: 8%;
+    right: -4%;
+    bottom: -3%;
+    left: 10%;
+    z-index: 0;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 36px;
+    transform: rotate(2deg);
+}
+
+/* Photos */
+
+.hero__photo {
+    position: absolute;
+    margin: 0;
+    padding: 8px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(10, 30, 110, 0.4);
+    transition: transform 0.3s ease, z-index 0s;
+}
+
+.hero__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+/* Photo tint */
+
+.hero__photo::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 3px;
+    background: linear-gradient(to top, rgba(23, 48, 143, 0.35), transparent 55%);
+    pointer-events: none;
+}
+
+/* Photo 1 */
+
+.hero__photo--1 {
+    left: 0;
+    top: 4%;
+    width: 58%;
+    aspect-ratio: 4 / 5;
+    transform: rotate(-3deg);
+    z-index: 1;
+}
+
+/* Photo 2 */
+
+.hero__photo--2 {
+    right: 0;
+    top: 0;
+    width: 46%;
+    aspect-ratio: 1 / 1;
+    background: var(--hero-gold);
+    transform: rotate(4deg);
+    z-index: 2;
+}
+
+/* Photo 3 */
+
+.hero__photo--3 {
+    right: 3%;
+    bottom: 2%;
+    width: 56%;
+    aspect-ratio: 4 / 3;
+    transform: rotate(-2deg);
+    z-index: 3;
+}
+
+.hero__photo:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 5;
+}
+
+/* Tape */
+
+.hero__tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 64px;
+    height: 22px;
+    margin-left: -32px;
+    background: rgba(251, 177, 42, 0.9);
+    transform: rotate(-4deg);
+    z-index: 4;
+}
+
+.hero__photo--2 .hero__tape {
+    background: rgba(255, 255, 255, 0.85);
+    transform: rotate(5deg);
+}
+
+.hero__photo--3 .hero__tape {
+    background: rgba(23, 48, 143, 0.7);
+    transform: rotate(3deg);
+}
+
+/* Decorative bubbles */
+
+.hero__bubble {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.hero__bubble--sm {
+    width: 34px;
+    height: 34px;
+    top: 0;
+    left: 2%;
+    background: rgba(251, 177, 42, 0.7);
+}
+
+.hero__bubble--lg {
+    width: 70px;
+    height: 70px;
+    bottom: 26%;
+    right: -3%;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Floating info card */
+
+.hero__card {
+    position: absolute;
+    z-index: 6;
+    left: -2%;
+    bottom: 4%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #fff;
+    color: #1b2a55;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(10, 30, 110, 0.3);
+    font-size: 0.85rem;
+}
+
+.hero__card strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.hero__card span:not(.hero__card-dot) {
+    color: #5b6788;
+}
+
+.hero__card-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+}
+
+/* =====================================
+   FLOATING SOCIAL MEDIA BUTTONS
+===================================== */
+
+.hero__socials {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero__social {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero__social svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+}
+
+.hero__social:hover {
+    transform: translateY(-5px) scale(1.08);
+}
+
+/* WhatsApp */
+
+.hero__whatsapp {
+    background: #25d366;
+    color: #fff;
+    box-shadow:
+            0 0 0 5px rgba(37, 211, 102, 0.2),
+            0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* TikTok */
+
+.hero__tiktok {
+    background: #000;
+    color: #fff;
+    box-shadow:
+            0 0 0 5px rgba(0, 0, 0, 0.12),
+            0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.hero__tiktok:hover {
+    box-shadow:
+            0 0 0 5px rgba(0, 242, 234, 0.25),
+            0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ----- Focus accessibility ----- */
+
+.hero a:focus-visible {
+    outline: 3px solid var(--hero-gold);
+    outline-offset: 3px;
+}
+
+/* ----- Tablet ----- */
+
+@media (max-width: 900px) {
+    .hero__inner {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 48px 20px 72px;
+        gap: 40px;
+    }
+
+    .hero__content {
+        max-width: none;
+    }
+
+    .hero__collage {
+        max-width: 460px;
+    }
+
+    .hero::after {
+        height: 44px;
+    }
+
+    .hero__card {
+        left: 0;
+    }
+}
+
+/* ----- Mobile ----- */
+
+@media (max-width: 480px) {
+    .hero__btn {
+        padding: 14px 28px;
+    }
+
+    .hero__socials {
+        right: 16px;
+        bottom: 16px;
+        gap: 10px;
+    }
+
+    .hero__social {
+        width: 54px;
+        height: 54px;
+    }
+
+    .hero__social svg {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/* ----- Hero entrance animation ----- */
+
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ----- Reduced motion accessibility ----- */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
