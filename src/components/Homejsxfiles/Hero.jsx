@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import img1 from "../../img/img1.png";
 import img2 from "../../img/img2.png";
 import img3 from "../../img/img3.png";
@@ -43,9 +43,9 @@ export default function Hero({
                     <p className="hero__text">{text}</p>
 
                     <div className="hero__actions">
-                        <a href="#apply" className="hero__btn hero__btn--primary">
+                        <Link to="/apply#apply" className="hero__btn hero__btn--primary">
                             Apply Now
-                        </a>
+                        </Link>
 
                         <a href="#story" className="hero__watch">
                             <span className="hero__play" aria-hidden="true">

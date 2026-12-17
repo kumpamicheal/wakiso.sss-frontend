@@ -1,42 +1,44 @@
-
 import { useState, useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
 import badge from "../img/schoolbadge.png";
 import "./Navbar.css";
 
+// Links that start with "/#" scroll to a section on the home page.
+// Links like "/apply" open their own page.
 const NAV_ITEMS = [
-    { label: "Home", href: "#home" },
+    { label: "Home", href: "/#home" },
+    { label: "About", href: "/#story" },
 
-    // About is now a direct link (no dropdown)
-    { label: "About", href: "#story" },
-
-    // Keep Admissions dropdown
     {
         label: "Admissions",
         children: [
-            { label: "How to Apply", href: "#apply" },
-            { label: "Fees", href: "#fees" },
-            { label: "Requirements", href: "#requirements" },
+            { label: "How to Apply", href: "/apply" },
+            { label: "Fees", href: "/#fees" },
+            { label: "Requirements", href: "/#requirements" },
         ],
     },
 
-    { label: "Academics", href: "#academics" },
-    { label: "News", href: "#news" },
-    { label: "Contact", href: "#contact" },
+    { label: "Academics", href: "/#academics" },
+    { label: "News", href: "/#news" },
+    { label: "Contact", href: "/#contact" },
 
-    // Keep Portal dropdown
     {
         label: "Portal",
         children: [
-            { label: "Student Portal", href: "#student-portal" },
-            { label: "Teacher Portal", href: "#teacher-portal" },
-            { label: "Admin Portal", href: "#admin-portal" },
+            { label: "Student Portal", href: "/#student-portal" },
+            { label: "Teacher Portal", href: "/#teacher-portal" },
+            { label: "Admin Portal", href: "/#admin-portal" },
         ],
     },
 ];
 
+const isSectionLink = (href) => href.startsWith("/#");
+
 const SECTION_IDS = NAV_ITEMS.flatMap((item) =>
     item.children ? item.children.map((c) => c.href) : [item.href]
-).map((href) => href.replace("#", ""));
+)
+    .filter(isSectionLink)
+    .map((href) => href.slice(2));
 
 export default function Navbar({
                                    schoolName = "Wakiso S.S.S",
@@ -47,8 +49,12 @@ export default function Navbar({
     const [scrolled, setScrolled] = useState(false);
     const [activeId, setActiveId] = useState("home");
     const navRef = useRef(null);
+    const { pathname } = useLocation();
 
-    const isActive = (href) => activeId === href.replace("#", "");
+    const isActive = (href) =>
+        isSectionLink(href)
+            ? pathname === "/" && activeId === href.slice(2)
+            : pathname === href;
 
     useEffect(() => {
         const onScroll = () => {
@@ -83,7 +89,7 @@ export default function Navbar({
             window.removeEventListener("scroll", onScroll);
             window.removeEventListener("resize", onScroll);
         };
-    }, []);
+    }, [pathname]);
 
     useEffect(() => {
         const onClick = (e) => {
@@ -118,7 +124,7 @@ export default function Navbar({
             <nav className="school-nav__inner" ref={navRef} aria-label="Main">
 
                 {/* School Branding */}
-                <a href="#home" className="school-nav__brand" onClick={closeAll}>
+                <Link to="/#home" className="school-nav__brand" onClick={closeAll}>
                     <img
                         src={badge}
                         alt={`${schoolName} badge`}
@@ -131,7 +137,7 @@ export default function Navbar({
                         <span className="school-nav__name">{schoolName}</span>
                         <span className="school-nav__tagline">{tagline}</span>
                     </span>
-                </a>
+                </Link>
 
                 {/* Navigation Links */}
                 <ul className={`school-nav__links ${menuOpen ? "is-open" : ""}`}>
@@ -187,8 +193,8 @@ export default function Navbar({
                                         <ul className="school-nav__dropdown">
                                             {item.children.map((child) => (
                                                 <li key={child.label}>
-                                                    <a
-                                                        href={child.href}
+                                                    <Link
+                                                        to={child.href}
                                                         className={
                                                             isActive(child.href)
                                                                 ? "is-active"
@@ -197,21 +203,21 @@ export default function Navbar({
                                                         onClick={closeAll}
                                                     >
                                                         {child.label}
-                                                    </a>
+                                                    </Link>
                                                 </li>
                                             ))}
                                         </ul>
                                     </>
                                 ) : (
-                                    <a
-                                        href={item.href}
+                                    <Link
+                                        to={item.href}
                                         className={`school-nav__link ${
                                             groupActive ? "is-active" : ""
                                         }`}
                                         onClick={closeAll}
                                     >
                                         {item.label}
-                                    </a>
+                                    </Link>
                                 )}
                             </li>
                         );
@@ -219,17 +225,17 @@ export default function Navbar({
 
                     {/* Mobile Apply Button */}
                     <li className="school-nav__actions school-nav__actions--mobile">
-                        <a href="#apply" className="school-nav__cta" onClick={closeAll}>
+                        <Link to="/apply" className="school-nav__cta" onClick={closeAll}>
                             Apply Now
-                        </a>
+                        </Link>
                     </li>
                 </ul>
 
                 {/* Desktop Apply Button */}
                 <div className="school-nav__actions school-nav__actions--desktop">
-                    <a href="#apply" className="school-nav__cta">
+                    <Link to="/apply" className="school-nav__cta">
                         Apply Now
-                    </a>
+                    </Link>
                 </div>
 
                 {/* Mobile Menu */}

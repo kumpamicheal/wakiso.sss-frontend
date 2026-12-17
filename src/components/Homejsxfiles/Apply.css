@@ -1,0 +1,652 @@
+/* =====================================================
+   WAKISO S.S.S - HOW TO APPLY
+   Brand: Royal Blue, Light Blue, White & Gold
+===================================================== */
+
+.apply {
+    --apply-navy: #102653;
+    --apply-deep: #1746a2;
+    --apply-blue: #2563eb;
+    --apply-sky: #dcecff;
+    --apply-gold: #fbb12a;
+    --apply-ink: #526078;
+    --apply-light: #f0f6ff;
+    --apply-border: #dce8f8;
+    --apply-red: #c62828;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(90px, 15vw, 220px) 16px;
+    background: #ffffff;
+    color: var(--apply-navy);
+    font-family: "Poppins", system-ui, sans-serif;
+}
+
+.apply::before,
+.apply::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    z-index: -1;
+    background-image: url("../../img/apply-bg.png");
+    background-repeat: no-repeat;
+    background-size: 100% 200%;
+    pointer-events: none;
+}
+
+.apply::before {
+    top: 0;
+    background-position: top center;
+}
+
+.apply::after {
+    bottom: 0;
+    background-position: bottom center;
+}
+
+.apply__inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 36px 64px;
+    background: rgba(244, 248, 255, 0.95);
+    border: 1px solid #c9dbff;
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(16, 38, 83, 0.18);
+}
+
+/* ---------- Heading ---------- */
+
+.apply__head {
+    max-width: 640px;
+    margin-bottom: 40px;
+}
+
+.apply__eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding-left: 14px;
+    border-left: 4px solid var(--apply-gold);
+    color: var(--apply-blue);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.apply__title {
+    margin: 0 0 14px;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.apply__lead {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: var(--apply-ink);
+}
+
+/* ---------- Steps ---------- */
+
+.apply__steps {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.apply__step {
+    display: flex;
+    gap: 14px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--apply-border);
+    border-radius: 14px;
+}
+
+.apply__step-no {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--apply-deep);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.apply__step h3 {
+    margin: 2px 0 6px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.apply__step p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--apply-ink);
+}
+
+/* ---------- Layout ---------- */
+
+.apply__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 28px;
+    align-items: start;
+}
+
+/* ---------- Form ---------- */
+
+.apply__form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.apply__group {
+    margin: 0;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid var(--apply-border);
+    border-left: 4px solid var(--apply-blue);
+    border-radius: 14px;
+    min-width: 0;
+}
+
+.apply__group legend {
+    padding: 0 8px;
+    margin-left: -8px;
+    font-size: 1.15rem;
+    font-weight: 750;
+    color: var(--apply-navy);
+}
+
+.apply__group-note {
+    margin: 4px 0 20px;
+    font-size: 0.88rem;
+    color: var(--apply-ink);
+}
+
+.apply__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.apply__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.apply__field--full {
+    grid-column: 1 / -1;
+}
+
+.apply__field label,
+.apply__doc label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--apply-navy);
+}
+
+.apply__field input,
+.apply__field select,
+.apply__field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--apply-navy);
+    background: #fff;
+    border: 1.5px solid #c9d8ef;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.apply__field textarea {
+    resize: vertical;
+}
+
+.apply__field input::placeholder,
+.apply__field textarea::placeholder {
+    color: #94a3bd;
+}
+
+.apply__field input:focus,
+.apply__field select:focus,
+.apply__field textarea:focus {
+    outline: none;
+    border-color: var(--apply-blue);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.apply__field--error input,
+.apply__field--error select {
+    border-color: var(--apply-red);
+}
+
+.apply__error {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--apply-red);
+}
+
+/* ---------- Documents ---------- */
+
+.apply__docs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.apply__doc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    background: var(--apply-light);
+    border: 1.5px dashed #b9d0f3;
+    border-radius: 10px;
+}
+
+.apply__doc.apply__field--error {
+    border-color: var(--apply-red);
+}
+
+.apply__doc-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.apply__doc small {
+    font-size: 0.78rem;
+    color: var(--apply-ink);
+}
+
+.apply__file-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--apply-deep);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.apply__doc input[type="file"] {
+    flex-shrink: 0;
+    max-width: 230px;
+    font-size: 0.82rem;
+    color: var(--apply-ink);
+}
+
+.apply__doc input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 8px 14px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--apply-blue);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.apply__doc input[type="file"]::file-selector-button:hover {
+    background: var(--apply-deep);
+}
+
+/* ---------- Buttons ---------- */
+
+.apply__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 34px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.apply__btn--primary {
+    align-self: flex-start;
+    background: var(--apply-gold);
+    color: #14246b;
+    box-shadow: 0 8px 20px rgba(16, 38, 83, 0.2);
+}
+
+.apply__btn--primary:hover:not(:disabled) {
+    background: #ffc247;
+    transform: translateY(-2px);
+}
+
+.apply__btn--primary:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.apply__btn--ghost {
+    background: transparent;
+    color: var(--apply-blue);
+    border: 2px solid var(--apply-blue);
+}
+
+.apply__btn--ghost:hover {
+    background: var(--apply-blue);
+    color: #fff;
+}
+
+.apply__alert {
+    margin: 0;
+    padding: 14px 16px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #7f1d1d;
+    background: #fdecec;
+    border: 1px solid #f5c2c2;
+    border-radius: 10px;
+}
+
+/* ---------- Success ---------- */
+
+.apply__done {
+    padding: 48px 32px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--apply-border);
+    border-top: 4px solid var(--apply-gold);
+    border-radius: 14px;
+}
+
+.apply__done-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: #e3f6ea;
+    color: #1f9d55;
+}
+
+.apply__done h3 {
+    margin: 0 0 10px;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.apply__done p {
+    max-width: 46ch;
+    margin: 0 auto 24px;
+    line-height: 1.75;
+    color: var(--apply-ink);
+}
+
+/* ---------- Read-first gate ---------- */
+
+.apply__gate {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 36px 32px;
+    background: #fff;
+    border: 1px solid var(--apply-border);
+    border-left: 4px solid var(--apply-gold);
+    border-radius: 14px;
+}
+
+.apply__gate-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: #eaf3ff;
+    color: var(--apply-blue);
+}
+
+.apply__gate h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.apply__gate p {
+    margin: 0;
+    max-width: 52ch;
+    line-height: 1.75;
+    color: var(--apply-ink);
+}
+
+.apply__confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 52ch;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.apply__confirm input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    accent-color: var(--apply-blue);
+}
+
+.apply__confirm.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.apply__gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.apply__gate .apply__btn--ghost {
+    gap: 8px;
+    text-decoration: none;
+}
+
+.apply__gate-note {
+    font-size: 0.82rem;
+    color: var(--apply-ink);
+}
+
+/* ---------- Side ---------- */
+
+.apply__aside {
+    position: sticky;
+    top: calc(var(--nav-height, 84px) + 20px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.apply__help {
+    padding: 26px;
+    background: var(--apply-deep);
+    color: #fff;
+    border-radius: 14px;
+}
+
+.apply__help h3,
+.apply__keep h3 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.apply__help p {
+    margin: 0 0 18px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #e2edff;
+}
+
+.apply__calls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.apply__calls a {
+    padding: 12px 16px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--apply-blue);
+    text-decoration: none;
+    background: #fff;
+    border-radius: 8px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.apply__calls a:hover {
+    background: var(--apply-sky);
+    transform: translateY(-2px);
+}
+
+.apply__keep {
+    padding: 24px 26px;
+    background: #fff;
+    border: 1px solid var(--apply-border);
+    border-radius: 14px;
+}
+
+.apply__keep ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.apply__keep li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--apply-ink);
+}
+
+.apply__keep li::marker {
+    color: var(--apply-gold);
+}
+
+/* ---------- Focus ---------- */
+
+.apply a:focus-visible,
+.apply button:focus-visible,
+.apply input[type="file"]:focus-visible {
+    outline: 3px solid var(--apply-gold);
+    outline-offset: 3px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1040px) {
+    .apply__steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .apply__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .apply__aside {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .apply__help,
+    .apply__keep {
+        flex: 1 1 280px;
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+    .apply {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .apply__inner {
+        padding: 32px 16px 40px;
+        border-radius: 20px;
+    }
+
+    .apply__steps {
+        grid-template-columns: 1fr;
+    }
+
+    .apply__group {
+        padding: 22px 18px;
+    }
+
+    .apply__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .apply__doc {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .apply__doc input[type="file"] {
+        max-width: 100%;
+    }
+
+    .apply__gate {
+        padding: 26px 20px;
+    }
+
+    .apply__gate-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .apply__gate .apply__btn {
+        width: 100%;
+    }
+
+    .apply__btn--primary {
+        width: 100%;
+        align-self: stretch;
+    }
+
+    .apply__aside {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .apply *,
+    .apply *::before,
+    .apply *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

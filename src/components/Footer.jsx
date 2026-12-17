@@ -1,5 +1,5 @@
-
 import React from "react";
+import { Link } from "react-router-dom";
 import schoolBadge from "../img/schoolbadge.png";
 import "./Footer.css";
 
@@ -11,11 +11,11 @@ const PHONES = [
 const TIKTOK_URL = "https://www.tiktok.com/@wakiso.senior.sec";
 
 const quickLinks = [
-    { label: "About Us", href: "#about" },
-    { label: "Admissions", href: "#admissions" },
-    { label: "Academics", href: "#academics" },
-    { label: "News & Events", href: "#events" },
-    { label: "Gallery", href: "#gallery" },
+    { label: "About Us", href: "/#story" },
+    { label: "Admissions", href: "/apply" },
+    { label: "Academics", href: "/#academics" },
+    { label: "News & Events", href: "/#events" },
+    { label: "Gallery", href: "/#gallery" },
 ];
 
 function Footer() {
@@ -59,7 +59,7 @@ function Footer() {
                         <ul className="footer-links">
                             {quickLinks.map((link) => (
                                 <li key={link.label}>
-                                    <a href={link.href}>{link.label}</a>
+                                    <Link to={link.href}>{link.label}</Link>
                                 </li>
                             ))}
                         </ul>
