@@ -3,42 +3,48 @@ import { Link, useLocation } from "react-router-dom";
 import badge from "../img/schoolbadge.png";
 import "./Navbar.css";
 
-// Links that start with "/#" scroll to a section on the home page.
-// Links like "/apply" open their own page.
+/*
+  to   = opens a separate page (route in App.jsx)
+  hash = scrolls to a section on the Home page
+*/
 const NAV_ITEMS = [
-    { label: "Home", href: "/#home" },
-    { label: "About", href: "/#story" },
+    { label: "Home", hash: "home" },
+    { label: "About", hash: "story" },
 
     {
         label: "Admissions",
         children: [
-            { label: "How to Apply", href: "/apply" },
-            { label: "Fees", href: "/#fees" },
-            { label: "Requirements", href: "/#requirements" },
+            { label: "How to Apply", to: "/apply" },
+            { label: "Fees", hash: "fees" },
+            { label: "Requirements", hash: "requirements" },
         ],
     },
 
-    { label: "Academics", href: "/#academics" },
-    { label: "News", href: "/#news" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Academics", hash: "academics" },
+    { label: "News", hash: "news" },
+    { label: "Contact", hash: "contact" },
 
     {
         label: "Portal",
         children: [
-            { label: "Student Portal", href: "/#student-portal" },
-            { label: "Teacher Portal", href: "/#teacher-portal" },
-            { label: "Admin Portal", href: "/#admin-portal" },
+            { label: "Student Portal", to: "/portal/student" },
+            { label: "Parent Portal", to: "/portal/parent" },
+            { label: "Teacher Portal", to: "/portal/teacher" },
+            { label: "Admin Portal", to: "/portal/admin" },
         ],
     },
 ];
 
-const isSectionLink = (href) => href.startsWith("/#");
-
+// Only the Home sections are tracked while scrolling
 const SECTION_IDS = NAV_ITEMS.flatMap((item) =>
-    item.children ? item.children.map((c) => c.href) : [item.href]
+    item.children ? item.children : [item]
 )
-    .filter(isSectionLink)
-    .map((href) => href.slice(2));
+    .filter((i) => i.hash)
+    .map((i) => i.hash);
+
+// Turns an item into a router link target
+const linkTarget = (item) =>
+    item.to ? item.to : { pathname: "/", hash: `#${item.hash}` };
 
 export default function Navbar({
                                    schoolName = "Wakiso S.S.S",
@@ -49,16 +55,37 @@ export default function Navbar({
     const [scrolled, setScrolled] = useState(false);
     const [activeId, setActiveId] = useState("home");
     const navRef = useRef(null);
-    const { pathname } = useLocation();
+    const location = useLocation();
 
-    const isActive = (href) =>
-        isSectionLink(href)
-            ? pathname === "/" && activeId === href.slice(2)
-            : pathname === href;
+    const onHome = location.pathname === "/";
 
+    const isActive = (item) =>
+        item.to
+            ? location.pathname === item.to
+            : onHome && activeId === item.hash;
+
+    // Scroll to the section after navigating (e.g. from /apply to /#news)
+    useEffect(() => {
+        if (location.hash) {
+            const id = location.hash.replace("#", "");
+            const t = setTimeout(() => {
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 50);
+            return () => clearTimeout(t);
+        }
+        window.scrollTo(0, 0);
+    }, [location.pathname, location.hash]);
+
+    // Shadow on scroll + highlight the section being viewed (Home only)
     useEffect(() => {
         const onScroll = () => {
             setScrolled(window.scrollY > 8);
+
+            if (location.pathname !== "/") {
+                setActiveId("");
+                return;
+            }
 
             const line = window.scrollY + 140;
             let current = "";
@@ -68,8 +95,7 @@ export default function Navbar({
                 const el = document.getElementById(id);
                 if (!el) return;
 
-                const top =
-                    el.getBoundingClientRect().top + window.scrollY;
+                const top = el.getBoundingClientRect().top + window.scrollY;
 
                 if (top <= line && top > best) {
                     best = top;
@@ -89,8 +115,9 @@ export default function Navbar({
             window.removeEventListener("scroll", onScroll);
             window.removeEventListener("resize", onScroll);
         };
-    }, [pathname]);
+    }, [location.pathname]);
 
+    // Close dropdowns on outside click or Escape
     useEffect(() => {
         const onClick = (e) => {
             if (navRef.current && !navRef.current.contains(e.target)) {
@@ -124,7 +151,7 @@ export default function Navbar({
             <nav className="school-nav__inner" ref={navRef} aria-label="Main">
 
                 {/* School Branding */}
-                <Link to="/#home" className="school-nav__brand" onClick={closeAll}>
+                <Link to="/" className="school-nav__brand" onClick={closeAll}>
                     <img
                         src={badge}
                         alt={`${schoolName} badge`}
@@ -143,8 +170,8 @@ export default function Navbar({
                 <ul className={`school-nav__links ${menuOpen ? "is-open" : ""}`}>
                     {NAV_ITEMS.map((item) => {
                         const groupActive = item.children
-                            ? item.children.some((c) => isActive(c.href))
-                            : isActive(item.href);
+                            ? item.children.some((c) => isActive(c))
+                            : isActive(item);
 
                         return (
                             <li
@@ -194,11 +221,9 @@ export default function Navbar({
                                             {item.children.map((child) => (
                                                 <li key={child.label}>
                                                     <Link
-                                                        to={child.href}
+                                                        to={linkTarget(child)}
                                                         className={
-                                                            isActive(child.href)
-                                                                ? "is-active"
-                                                                : ""
+                                                            isActive(child) ? "is-active" : ""
                                                         }
                                                         onClick={closeAll}
                                                     >
@@ -210,7 +235,7 @@ export default function Navbar({
                                     </>
                                 ) : (
                                     <Link
-                                        to={item.href}
+                                        to={linkTarget(item)}
                                         className={`school-nav__link ${
                                             groupActive ? "is-active" : ""
                                         }`}

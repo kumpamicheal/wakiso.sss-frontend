@@ -19,6 +19,9 @@ const quickLinks = [
 ];
 
 function Footer() {
+    // Always the current calendar year, updates automatically on 1 January
+    const currentYear = new Date().getFullYear();
+
     return (
         <footer className="site-footer">
             <div className="footer-accent"></div>
@@ -124,7 +127,7 @@ function Footer() {
                 {/* Footer Bottom */}
                 <div className="footer-bottom">
                     <p>
-                        © {new Date().getFullYear()} Wakiso S.S.S.
+                        © {currentYear} Wakiso S.S.S.
                         All rights reserved.
                     </p>
 

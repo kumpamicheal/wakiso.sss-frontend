@@ -1,0 +1,175 @@
+/* ===== Admin fee management ===== */
+
+.dash-fees {
+    display: grid;
+    gap: 22px;
+}
+
+.dash-fees__intro {
+    margin-top: 0;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.dash-fees__setup {
+    max-width: 760px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+}
+
+.dash-fees__setup .dash-actions {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+}
+
+.dash-select--full {
+    width: 100%;
+}
+
+.dash-fees__toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 760px;
+    margin-bottom: 20px;
+}
+
+.dash-fees__toolbar label,
+.dash-fees__setup label {
+    display: grid;
+    gap: 6px;
+}
+
+.dash-fees__toolbar label > span,
+.dash-fees__setup label > span {
+    color: #2a3a6b;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.dash-fees__student {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #f8faff;
+}
+
+.dash-fees__student > div:first-child {
+    display: grid;
+    gap: 4px;
+}
+
+.dash-fees__student strong {
+    color: var(--deep);
+    font-size: 1.05rem;
+}
+
+.dash-fees__student small {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.dash-fees__eyebrow {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.dash-fees__student-status {
+    display: grid;
+    justify-items: end;
+    gap: 7px;
+}
+
+.dash-fees__summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 24px;
+}
+
+.dash-fees__summary > div {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #fff;
+}
+
+.dash-fees__summary span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.dash-fees__summary strong {
+    color: var(--deep);
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+.dash-fees__payment {
+    max-width: 760px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.dash-fees__payment h3 {
+    margin: 0;
+    color: var(--deep);
+    font-size: 1rem;
+}
+
+.dash-fees__payment .dash-note {
+    margin: -8px 0 2px;
+}
+
+.dash-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.dash-form-message {
+    color: #166534;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .dash-fees__setup {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-fees__toolbar,
+    .dash-form__row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .dash-fees__student {
+        align-items: flex-start;
+    }
+
+    .dash-fees__summary {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .dash-fees__summary > div {
+        padding: 13px 14px;
+    }
+
+    .dash-fees__summary strong {
+        font-size: 1.05rem;
+    }
+}
