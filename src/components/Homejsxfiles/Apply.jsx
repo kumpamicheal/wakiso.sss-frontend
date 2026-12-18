@@ -25,8 +25,8 @@ const GRADES = [
 
 const STEPS = [
     {
-        title: "Read the requirements",
-        text: "Open the admissions guide (PDF) to see what each class needs.",
+        title: "Review the requirements",
+        text: "View the admissions guide (PDF) for an overview of what each class needs.",
     },
     {
         title: "Fill in the form",
@@ -43,7 +43,6 @@ const STEPS = [
 ];
 
 const DOCS = [
-    { name: "birthCertificate", label: "Birth certificate", required: true },
     { name: "reportCard", label: "Previous report card", hint: "If applying for Senior 2 and above" },
     { name: "immunization", label: "Immunization records" },
 ];
@@ -132,9 +131,6 @@ export default function Apply() {
     const [files, setFiles] = useState({});
     const [errors, setErrors] = useState({});
     const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
-    const [openedGuide, setOpenedGuide] = useState(false);
-    const [confirmed, setConfirmed] = useState(false);
-    const [started, setStarted] = useState(false);
 
     const setField = (e) => {
         const { name, value } = e.target;
@@ -193,10 +189,6 @@ export default function Apply() {
             next.parentEmail = "Enter a valid email address.";
         }
 
-        if (!files.birthCertificate) {
-            next.birthCertificate = "Upload the birth certificate.";
-        }
-
         return next;
     };
 
@@ -237,17 +229,6 @@ export default function Apply() {
         setFiles({});
         setErrors({});
         setStatus("idle");
-        setOpenedGuide(false);
-        setConfirmed(false);
-        setStarted(false);
-    };
-
-    const continueToForm = () => {
-        setStarted(true);
-        setTimeout(() => {
-            const el = document.getElementById("apply-form-top");
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 50);
     };
 
     return (
@@ -265,6 +246,14 @@ export default function Apply() {
                         Applying takes about ten minutes. Complete the form online,
                         upload the documents and we will contact you about the next steps.
                     </p>
+                    <a
+                        href={PDF_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="apply__guide-link"
+                    >
+                        View admissions guide (PDF)
+                    </a>
                 </header>
 
                 {/* Steps */}
@@ -302,75 +291,6 @@ export default function Apply() {
                             <button type="button" className="apply__btn apply__btn--ghost" onClick={startAgain}>
                                 Apply for another student
                             </button>
-                        </div>
-                    ) : !started ? (
-                        <div className="apply__gate">
-                            <span className="apply__gate-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="30" height="30" fill="none"
-                                     stroke="currentColor" strokeWidth="1.9"
-                                     strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                    <path d="M14 3v5h5M9 13h6M9 17h6" />
-                                </svg>
-                            </span>
-
-                            <h3>Read the requirements first</h3>
-                            <p>
-                                The admissions guide lists the documents and requirements
-                                for each class. Read it online or download it to keep, then continue to the application form.
-                            </p>
-
-                            <div className="apply__gate-actions">
-                                <a
-                                    href={PDF_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="apply__btn apply__btn--ghost"
-                                    onClick={() => setOpenedGuide(true)}
-                                >
-                                    Read the requirements (PDF)
-                                </a>
-
-                                <a
-                                    href={PDF_URL}
-                                    download="Wakiso-SSS-Admissions-Guide.pdf"
-                                    className="apply__btn apply__btn--ghost"
-                                    onClick={() => setOpenedGuide(true)}
-                                >
-                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-                                         stroke="currentColor" strokeWidth="2.2"
-                                         strokeLinecap="round" strokeLinejoin="round"
-                                         aria-hidden="true">
-                                        <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
-                                    </svg>
-                                    Download
-                                </a>
-                            </div>
-
-                            <label className={`apply__confirm ${!openedGuide ? "is-disabled" : ""}`}>
-                                <input
-                                    type="checkbox"
-                                    checked={confirmed}
-                                    disabled={!openedGuide}
-                                    onChange={(e) => setConfirmed(e.target.checked)}
-                                />
-                                <span>I have read the requirements and my documents are ready.</span>
-                            </label>
-
-                            <button
-                                type="button"
-                                className="apply__btn apply__btn--primary"
-                                disabled={!openedGuide || !confirmed}
-                                onClick={continueToForm}
-                            >
-                                Continue to the application form
-                            </button>
-
-                            {!openedGuide && (
-                                <small className="apply__gate-note">
-                                    Open or download the PDF first to unlock the form.
-                                </small>
-                            )}
                         </div>
                     ) : (
                         <FormContext.Provider value={{ values, errors, setField }}>
@@ -540,7 +460,6 @@ export default function Apply() {
                         <div className="apply__keep">
                             <h3>Have these ready</h3>
                             <ul>
-                                <li>Birth certificate</li>
                                 <li>Last school report (Senior 2 and above)</li>
                                 <li>Immunization card</li>
                                 <li>Parent or guardian's phone number</li>

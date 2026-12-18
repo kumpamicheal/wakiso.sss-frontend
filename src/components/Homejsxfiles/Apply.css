@@ -89,6 +89,14 @@
     color: var(--apply-ink);
 }
 
+.apply__guide-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--apply-blue);
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
 /* ---------- Steps ---------- */
 
 .apply__steps {
